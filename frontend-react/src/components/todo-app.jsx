@@ -11,6 +11,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Calendar } from "@/components/ui/calendar";
 import { cn } from "@/lib/utils";
 import { ModeToggle } from "@/components/mode-toggle";
+import { API_BASE } from "@/config";
 
 export default function TodoApp({ user, onLogout }) {
     const [tasks, setTasks] = useState([]);
@@ -25,9 +26,9 @@ export default function TodoApp({ user, onLogout }) {
 
     // Load tasks
     const fetchTasks = async () => {
-        let url = '/api/tasks';
-        if (filter === 'today') url = '/api/tasks/today';
-        else if (date) url = `/api/tasks/date/${format(date, 'yyyy-MM-dd')}`;
+        let url = `${API_BASE}/api/tasks`;
+        if (filter === 'today') url = `${API_BASE}/api/tasks/today`;
+        else if (date) url = `${API_BASE}/api/tasks/date/${format(date, 'yyyy-MM-dd')}`;
 
         const token = localStorage.getItem('token');
         try {
@@ -87,7 +88,7 @@ export default function TodoApp({ user, onLogout }) {
             : newTaskDay;
 
         try {
-            const res = await fetch('/api/tasks', {
+            const res = await fetch(`${API_BASE}/api/tasks`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -110,7 +111,7 @@ export default function TodoApp({ user, onLogout }) {
     const toggleTask = async (id, completed) => {
         const token = localStorage.getItem('token');
         try {
-            await fetch(`/api/tasks/${id}`, {
+            await fetch(`${API_BASE}/api/tasks/${id}`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
@@ -125,7 +126,7 @@ export default function TodoApp({ user, onLogout }) {
     const deleteTask = async (id) => {
         const token = localStorage.getItem('token');
         try {
-            await fetch(`/api/tasks/${id}`, {
+            await fetch(`${API_BASE}/api/tasks/${id}`, {
                 method: 'DELETE',
                 headers: { 'Authorization': `Bearer ${token}` }
             });
