@@ -76,10 +76,15 @@ export default function LoginView({ onLogin }) {
             <Card className="w-full max-w-md shadow-lg border-opacity-40">
                 <CardHeader className="space-y-1">
                     <CardTitle className="text-2xl font-bold text-center">
-                        {isRegistering ? "Create an account" : "Welcome back"}
+                        {isRegistering ? "Create an account" : (
+                            <>
+                                Welcome<br />
+                                <span className="text-xl font-normal text-muted-foreground">What To Do</span>
+                            </>
+                        )}
                     </CardTitle>
                     <CardDescription className="text-center">
-                        {isRegistering ? "Enter your email below to create your account" : "Enter your email below to login to your account"}
+                        {isRegistering ? "Enter your email below to create your account" : "Login"}
                     </CardDescription>
                 </CardHeader>
                 <CardContent className="grid gap-4">
