@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { GoogleLogin } from '@react-oauth/google';
 import { ModeToggle } from "@/components/mode-toggle";
-import { API_BASE } from "@/config";
+import { API_BASE_URL } from "@/config";
 
 export default function LoginView({ onLogin }) {
     const [isRegistering, setIsRegistering] = useState(false);
@@ -18,7 +18,7 @@ export default function LoginView({ onLogin }) {
 
     const handleGoogleSuccess = async (credentialResponse) => {
         try {
-            const res = await fetch(`${API_BASE}/api/auth/google`, {
+            const res = await fetch(`${API_BASE_URL}/api/auth/google`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ token: credentialResponse.credential })
@@ -36,7 +36,7 @@ export default function LoginView({ onLogin }) {
         setError("");
         setLoading(true);
 
-        const endpoint = isRegistering ? `${API_BASE}/api/auth/register` : `${API_BASE}/api/auth/login`;
+        const endpoint = isRegistering ? `${API_BASE_URL}/api/auth/register` : `${API_BASE_URL}/api/auth/login`;
         const body = isRegistering ? { name, email, password } : { email, password };
 
         try {
