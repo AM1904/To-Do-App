@@ -10,7 +10,9 @@ const getTodayInfo = () => {
 };
 
 exports.createTask = async (req, res) => {
-    const { title, description, scheduleType, scheduleValue } = req.body;
+    console.log("Received new task payload:", req.body);
+    const { title, description, scheduleType, scheduleValue, tags, priority } = req.body;
+    console.log(`Priority Field Debug: Value=${priority}, Type=${typeof priority}`);
     const userId = req.user.id;
 
     if (!title || !scheduleType || !scheduleValue) {
@@ -26,6 +28,8 @@ exports.createTask = async (req, res) => {
                 description,
                 schedule_type: scheduleType,
                 schedule_value: scheduleValue,
+                tags: tags || [], // Store tags, default to empty array
+                priority: priority || false,
                 completed: false
             }])
             .select()
@@ -36,8 +40,14 @@ exports.createTask = async (req, res) => {
             return res.status(500).json({ error: 'Failed to create task' });
         }
 
+        console.log("Supabase Insert Result:", task);
+        if (task && task.priority === undefined) {
+            console.error("CRITICAL ERROR: 'priority' field is missing from the returned task. Check your Database Schema!");
+        }
+
         res.status(201).json(task);
     } catch (err) {
+        console.error("Server Error in createTask:", err);
         res.status(500).json({ error: 'Server error' });
     }
 };
@@ -50,6 +60,8 @@ exports.getTasks = async (req, res) => {
             .from('tasks')
             .select('*')
             .eq('user_id', userId)
+            .eq('user_id', userId)
+            .order('priority', { ascending: false })
             .order('created_at', { ascending: false });
 
         if (error) throw error;
@@ -71,6 +83,8 @@ exports.getTasksToday = async (req, res) => {
             .select('*')
             .eq('user_id', userId)
             .or(`and(schedule_type.eq.date,schedule_value.eq.${date}),and(schedule_type.eq.day,schedule_value.eq.${day})`)
+            .or(`and(schedule_type.eq.date,schedule_value.eq.${date}),and(schedule_type.eq.day,schedule_value.eq.${day})`)
+            .order('priority', { ascending: false })
             .order('created_at', { ascending: false });
 
         if (error) throw error;
@@ -108,6 +122,8 @@ exports.getTasksByDate = async (req, res) => {
             .select('*')
             .eq('user_id', userId)
             .or(`and(schedule_type.eq.date,schedule_value.eq.${date}),and(schedule_type.eq.day,schedule_value.eq.${dayOfWeek})`)
+            .or(`and(schedule_type.eq.date,schedule_value.eq.${date}),and(schedule_type.eq.day,schedule_value.eq.${dayOfWeek})`)
+            .order('priority', { ascending: false })
             .order('created_at', { ascending: false });
 
         if (error) throw error;
@@ -129,6 +145,8 @@ exports.getTasksByDay = async (req, res) => {
             .eq('user_id', userId)
             .eq('schedule_type', 'day')
             .eq('schedule_value', day)
+            .eq('schedule_value', day)
+            .order('priority', { ascending: false })
             .order('created_at', { ascending: false });
 
         if (error) throw error;

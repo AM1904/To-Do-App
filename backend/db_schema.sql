@@ -18,6 +18,8 @@ CREATE TABLE IF NOT EXISTS tasks (
     description TEXT,
     schedule_type TEXT CHECK (schedule_type IN ('date', 'day')),
     schedule_value TEXT, -- Stores 'YYYY-MM-DD' or 'Monday', 'Tuesday', etc.
+    tags TEXT[], -- Array of strings for tags
+    priority BOOLEAN DEFAULT FALSE,
     completed BOOLEAN DEFAULT FALSE,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
