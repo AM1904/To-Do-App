@@ -31,6 +31,28 @@ export function ModeToggle() {
                 <DropdownMenuItem onClick={() => setTheme("system")}>
                     System
                 </DropdownMenuItem>
+
+                <div className="h-[1px] bg-border my-1" />
+                <div className="text-xs font-semibold text-muted-foreground px-2 py-1.5 pt-2">
+                    Themes
+                </div>
+
+                <DropdownMenuItem onClick={() => setTheme("latte")} className="flex items-center gap-2 cursor-pointer">
+                    <div className="w-4 h-4 rounded-full border border-black/10" style={{ backgroundColor: '#DAC6A2' }}></div>
+                    <span>Latte</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setTheme("ocean")} className="flex items-center gap-2 cursor-pointer">
+                    <div className="w-4 h-4 rounded-full border border-black/10" style={{ backgroundColor: '#CFE5F6' }}></div>
+                    <span>Ocean</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setTheme("matcha")} className="flex items-center gap-2 cursor-pointer">
+                    <div className="w-4 h-4 rounded-full border border-black/10" style={{ backgroundColor: '#D8EDC0' }}></div>
+                    <span>Matcha</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setTheme("blush")} className="flex items-center gap-2 cursor-pointer">
+                    <div className="w-4 h-4 rounded-full border border-black/10" style={{ backgroundColor: '#FFC1BE' }}></div>
+                    <span>Blush</span>
+                </DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>
     )
